@@ -23,7 +23,7 @@ class AboutPage extends StatelessWidget{
     return Scaffold(
       // Верхняя панель - заголовок
       appBar: AppBar(
-        title: const Text('Программа тренировок'),
+        title: const Text('Programma trenirovok', style: TextStyle(fontFamily: 'BebasNeue-Regular', fontSize: 40),),
         centerTitle: true,
         backgroundColor: Colors.blue,
       ), //AppBar
@@ -60,12 +60,11 @@ class AboutPage extends StatelessWidget{
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(border: Border.all(color: Colors.black)),
-                  child:  Image.network('https://static.vecteezy.com/system/resources/previews/016/181/652/non_2x/man-doing-push-up-exercise-semi-flat-color-character-editable-figure-full-body-people-on-white-training-home-simple-cartoon-style-illustration-for-web-graphic-design-and-animation-vector.jpg',
-                      width: 250,
-                      fit: BoxFit.contain),//Image.network
+                  child:  const ExerciseImage(),//image - 5 pos
                 ),
                 const SizedBox(width: 16),
-              Container(
+              Flexible(
+              child: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(border: Border.all(color: Colors.black)),
                 child: const Column(
@@ -77,7 +76,7 @@ class AboutPage extends StatelessWidget{
                     Text('4. Бег')
                   ],
                 ),
-              )
+              ))
             ],
             ),
             ),
@@ -97,3 +96,29 @@ class AboutPage extends StatelessWidget{
       );
   }
 }
+class ExerciseImage extends StatefulWidget{
+  const ExerciseImage({super.key});
+  @override
+  State<ExerciseImage> createState() => _ExerciseImageState();
+  }
+class _ExerciseImageState extends State<ExerciseImage>{
+  var imagePaths = [  'assets/images/01_classic_pushups.png',
+    'assets/images/02_wide_pushups.png',
+    'assets/images/03_diamond_pushups.png',
+    'assets/images/04_incline_pushups.png',
+    'assets/images/05_decline_pushups.png',];
+  var currentIndex = 0;
+  void toggImages() {
+    setState(() {
+      currentIndex = (currentIndex + 1) % imagePaths.length;
+    });
+  }
+    @override
+    Widget build(BuildContext context){
+      return Column(
+        children: [GestureDetector(onTap: toggImages,
+            child: Image.asset(imagePaths[currentIndex],width: 250),),
+          ElevatedButton(onPressed: toggImages, child: const Text('Следующее упражнение')),
+      ]);
+    }
+  }
