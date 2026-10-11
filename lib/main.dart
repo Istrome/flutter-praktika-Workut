@@ -53,33 +53,9 @@ class AboutPage extends StatelessWidget{
             ),
               const SizedBox(height: 20),
             // Картинка + Список, каждый в своей рамке
-            IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(border: Border.all(color: Colors.black)),
-                  child:  const ExerciseImage(),//image - 5 pos
-                ),
-                const SizedBox(width: 16),
-              Flexible(
-              child: Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(border: Border.all(color: Colors.black)),
-                child: const Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('1. Подтягивание'),
-                    Text('2. Пресс'),
-                    Text('3. Планка'),
-                    Text('4. Бег')
-                  ],
-                ),
-              ))
-            ],
-            ),
-            ),
+            const ImageRow(),
+            const SizedBox(height: 20),
+            const ExerciseList(),
             const SizedBox(height: 20),
             const Divider(),
             const SizedBox(height: 20),
@@ -88,7 +64,8 @@ class AboutPage extends StatelessWidget{
               children: const[
                 Icon(Icons.groups,color: Colors.blue),
                 SizedBox(width: 8),
-                Text('Егоров Егор Алексеевич ИКБО-66-23', style: TextStyle(fontSize: 18),)]
+                Flexible(child: Text('Егоров Егор Алексеевич ИКБО-66-23', textAlign: TextAlign.center, style: TextStyle(fontSize: 16))),
+              ]
             )
           ],
         ),
@@ -96,7 +73,8 @@ class AboutPage extends StatelessWidget{
       );
   }
 }
-class ExerciseImage extends StatefulWidget{
+// Старая панелька упражнений - с кнопкой
+/*class ExerciseImage extends StatefulWidget{
   const ExerciseImage({super.key});
   @override
   State<ExerciseImage> createState() => _ExerciseImageState();
@@ -121,4 +99,66 @@ class _ExerciseImageState extends State<ExerciseImage>{
           ElevatedButton(onPressed: toggImages, child: const Text('Следующее упражнение')),
       ]);
     }
+  }*/
+  class ImageRow extends StatelessWidget {
+  const ImageRow ({super.key});
+    static const List<String> images = [ 'assets/images/01_classic_pushups.png',
+      'assets/images/02_wide_pushups.png',
+      'assets/images/03_diamond_pushups.png',
+      'assets/images/04_incline_pushups.png',
+      'assets/images/05_decline_pushups.png',
+    ];
+
+    @override
+    Widget build(BuildContext context) {
+      return SizedBox(height: 200,
+        child: ListView.builder(scrollDirection: Axis.horizontal,
+          itemCount: images.length,
+          itemBuilder: (context, index) {
+            return Padding(padding: const EdgeInsets.only(right: 12),
+              child: ClipRRect(borderRadius: BorderRadius.circular(16),
+                child: Image.asset(images[index], width: 200,height: 200, fit: BoxFit.cover),
+              ),
+            );
+          },
+        ),
+      );
+    }
+  }
+  class ExerciseList extends StatelessWidget{
+  const ExerciseList({super.key});
+  static const List <String> titles = [
+    "Подтягивание",
+    "Пресс",
+    "Планка",
+    "Бег",
+  ];
+  static const List<String> subtitles = [
+    'Развивает мышцы спины и бицепсы',
+    'Укрепляет мышцы живота',
+    'Статическое упражнение на корпус',
+    'Развивает выносливость',
+  ];
+  @override
+    Widget build (BuildContext context){
+    return ListView.builder(shrinkWrap: true,
+    physics: const NeverScrollableScrollPhysics(),
+    itemCount: titles.length,
+    itemBuilder: (context, index){
+      return Card(
+        child: ListTile(
+          leading: const Icon (Icons.fitness_center, color: Colors.blue,),
+          title: Text (titles[index]),
+          subtitle: Text(subtitles[index]),
+          trailing: const Icon(Icons.arrow_forward_ios, color: Colors.grey),
+          onTap: (){
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(titles[index]), duration: const Duration(seconds: 2),
+            ),
+                );
+          },
+        ),
+      );
+    },
+    );
+  }
   }
