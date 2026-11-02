@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../widgets/text_field.dart';
 import '../widgets/black_button.dart';
-import 'about_page.dart';
+import '../routes.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -29,10 +29,10 @@ class _RegisterPageState extends State<RegisterPage> {
   void _submit() {
     if (_formKey.currentState?.validate() ?? false) {
       FocusScope.of(context).unfocus();
-      Navigator.pushAndRemoveUntil(
+      Navigator.pushNamedAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (context) => const AboutPage()),
-            (route) => false, // очистить историю экранов
+        Routes.home,
+        (route) => false, // очистить историю экранов
       );
     }
   }
