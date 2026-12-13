@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../di/di.dart';
 import '../../models/exercise.dart';
+import '../../theme/theme_toggle_action.dart';
 import '../open_exercise.dart';
 import '../profile_page.dart';
 import 'bloc/home_bloc.dart';
@@ -83,7 +84,8 @@ class HomeContent extends StatelessWidget {
           style: TextStyle(fontFamily: 'BebasNeue-Regular', fontSize: 40),
         ),
         centerTitle: true,
-        backgroundColor: Colors.blue,
+        // Кнопка смены темы
+        actions: const [ThemeToggleAction()],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -93,7 +95,7 @@ class HomeContent extends StatelessWidget {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(border: Border.all(color: Colors.black)),
+              decoration: BoxDecoration(border: Border.all(color: Theme.of(context).colorScheme.onSurface)),
               child: const Text(
                 'Тренировки',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
@@ -103,7 +105,7 @@ class HomeContent extends StatelessWidget {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(border: Border.all(color: Colors.black)),
+              decoration: BoxDecoration(border: Border.all(color: Theme.of(context).colorScheme.onSurface)),
               child: const Text(
                 'Тренировки — это регулярные физические упражнения, которые '
                 'развивают силу, выносливость и гибкость, укрепляют здоровье и '
@@ -226,7 +228,7 @@ class ExerciseList extends StatelessWidget {
   Widget _buildCard(BuildContext context, Exercise exercise) {
     return Card(
       child: ListTile(
-        leading: const Icon(Icons.fitness_center, color: Colors.blue),
+        leading: const Icon(Icons.fitness_center),
         title: Text(exercise.title),
         subtitle: Text(exercise.shortDescription),
         trailing: const Icon(Icons.arrow_forward_ios, color: Colors.grey),

@@ -6,6 +6,7 @@
     "package:flutter_bloc/flutter_bloc.dart",
     "package:prac2/di/di.dart",
     "package:prac2/models/exercise.dart",
+    "package:prac2/theme/theme_toggle_action.dart",
     "package:prac2/pages/open_exercise.dart",
     "package:prac2/pages/profile_page.dart",
     "package:prac2/pages/home/bloc/home_bloc.dart"

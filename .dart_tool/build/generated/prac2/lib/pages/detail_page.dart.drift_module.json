@@ -3,6 +3,7 @@
   "imports": [
     "package:flutter/material.dart",
     "package:prac2/models/exercise.dart",
+    "package:prac2/theme/theme_toggle_action.dart",
     "package:prac2/pages/home/home_page.dart"
   ]
 }

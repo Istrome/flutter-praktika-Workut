@@ -2,8 +2,11 @@
   "elements": {},
   "imports": [
     "package:flutter/material.dart",
+    "package:flutter_bloc/flutter_bloc.dart",
     "package:prac2/di/di.dart",
     "package:prac2/routes.dart",
+    "package:prac2/theme/app_theme.dart",
+    "package:prac2/theme/theme_cubit.dart",
     "package:prac2/pages/loading_page.dart",
     "package:prac2/pages/login_page.dart",
     "package:prac2/pages/register_page.dart",

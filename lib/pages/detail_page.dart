@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/exercise.dart';
+import '../theme/theme_toggle_action.dart';
 import 'home/home_page.dart';
 
 // Экран детализации пункта (упражнения)
@@ -16,7 +17,7 @@ class DetailPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(exercise.title),
         centerTitle: true,
-        backgroundColor: Colors.blue,
+        actions: const [ThemeToggleAction()],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

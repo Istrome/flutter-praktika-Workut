@@ -5,6 +5,7 @@
     "package:flutter_bloc/flutter_bloc.dart",
     "package:prac2/di/di.dart",
     "package:prac2/routes.dart",
+    "package:prac2/theme/theme_toggle_action.dart",
     "package:prac2/pages/pushups/bloc/pushups_bloc.dart"
   ]
 }

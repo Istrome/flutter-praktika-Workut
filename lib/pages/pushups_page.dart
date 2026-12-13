@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../di/di.dart';
 import '../routes.dart';
+import '../theme/theme_toggle_action.dart';
 import 'pushups/bloc/pushups_bloc.dart';
 
 // Экран выбора вида отжиманий (данные из БД через PushupsBloc)
@@ -17,7 +18,7 @@ class PushupsPage extends StatelessWidget {
         appBar: AppBar(
           title: const Text('Виды отжиманий'),
           centerTitle: true,
-          backgroundColor: Colors.blue,
+          actions: const [ThemeToggleAction()],
         ),
         body: BlocBuilder<PushupsBloc, PushupsState>(
           builder: (context, state) {
