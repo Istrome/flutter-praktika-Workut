@@ -1,25 +1,20 @@
 import 'package:flutter/material.dart';
-import 'home_page.dart';
+import '../models/exercise.dart';
+import 'home/home_page.dart';
 
 // Экран детализации пункта (упражнения)
 class DetailPage extends StatelessWidget {
-  final String title;
-  final String description;
-  final String image;
-
-  const DetailPage({
-    super.key,
-    required this.title,
-    required this.description,
-    required this.image,
-  });
+  const DetailPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Получаем упражнение, переданное через arguments
+    final exercise = ModalRoute.of(context)!.settings.arguments as Exercise;
+
     return Scaffold(
       // Стрелка "назад" появится сама, т.к. экран открыт через push
       appBar: AppBar(
-        title: Text(title),
+        title: Text(exercise.title),
         centerTitle: true,
         backgroundColor: Colors.blue,
       ),
@@ -31,11 +26,16 @@ class DetailPage extends StatelessWidget {
             Center(
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16),
-                  child: Image.asset(image, width: 280, height: 280, fit: BoxFit.cover),
+                child: Image.asset(
+                  exercise.image,
+                  width: 280,
+                  height: 280,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             const SizedBox(height: 24),
-            Text(description, style: const TextStyle(fontSize: 18)),
+            Text(exercise.fullDescription, style: const TextStyle(fontSize: 18)),
           ],
         ),
       ),
