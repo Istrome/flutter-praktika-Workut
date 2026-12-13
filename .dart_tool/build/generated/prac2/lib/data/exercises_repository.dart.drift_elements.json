@@ -1,0 +1,1 @@
+{"valid_import":true,"imports":[{"uri":"package:drift/drift.dart","transitive":false},{"uri":"package:injectable/injectable.dart","transitive":false},{"uri":"package:prac2/models/exercise.dart","transitive":false},{"uri":"package:prac2/data/exercise_database.dart","transitive":false}],"elements":[]}

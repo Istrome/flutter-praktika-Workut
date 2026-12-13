@@ -1,0 +1,1 @@
+{"valid_import":true,"imports":[{"uri":"package:flutter/material.dart","transitive":false},{"uri":"package:prac2/models/exercise.dart","transitive":false},{"uri":"package:prac2/pages/home/home_page.dart","transitive":false}],"elements":[]}

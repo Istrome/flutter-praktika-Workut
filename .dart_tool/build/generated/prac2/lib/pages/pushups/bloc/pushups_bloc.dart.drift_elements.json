@@ -1,0 +1,1 @@
+{"valid_import":true,"imports":[{"uri":"package:flutter/foundation.dart","transitive":false},{"uri":"package:flutter_bloc/flutter_bloc.dart","transitive":false},{"uri":"package:injectable/injectable.dart","transitive":false},{"uri":"package:prac2/data/exercises_repository.dart","transitive":false},{"uri":"package:prac2/models/exercise.dart","transitive":false}],"elements":[]}

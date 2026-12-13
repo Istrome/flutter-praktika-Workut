@@ -1,17 +1,20 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 
-import '../../../mock/exercises_data.dart';
+import '../../../data/exercises_repository.dart';
 import '../../../models/exercise.dart';
 
 part 'home_event.dart';
 part 'home_state.dart';
 
-// Бизнес-логика главного экрана: принимает события, выдаёт состояния
+// @injectable: DI регистрирует блок как factory (новый экземпляр на каждый запрос)
+@injectable
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
-  // Начальное состояние при создании блока - ничего не загружено
-  HomeBloc() : super(const HomeInitial()) {
-    // Для события LoadExercisesEvent вызываем обработчик _onLoadExercises
+  // Репозиторий приходит через конструктор, его подставляет DI
+  final ExercisesRepository repository;
+
+  HomeBloc(this.repository) : super(const HomeInitial()) {
     on<LoadExercisesEvent>(_onLoadExercises);
   }
 
@@ -19,14 +22,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     LoadExercisesEvent event,
     Emitter<HomeState> emit,
   ) async {
-    // Показываем индикатор загрузки
     emit(const HomeLoading());
     try {
-      // Имитация загрузки данных
-      await Future.delayed(const Duration(milliseconds: 500));
-      // Отдаём новое состояние со списком упражнений
-      emit(HomeLoaded(exercisesData));
+      // Данные берём из базы через репозиторий
+      final exercises = await repository.fetchExercises();
+      emit(HomeLoaded(exercises));
     } catch (e) {
+      debugPrint('Ошибка загрузки упражнений: $e');
       emit(const HomeError('Не удалось загрузить данные'));
     }
   }

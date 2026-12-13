@@ -1,0 +1,9 @@
+{
+  "elements": {},
+  "imports": [
+    "package:drift/drift.dart",
+    "package:injectable/injectable.dart",
+    "package:prac2/models/exercise.dart",
+    "package:prac2/data/exercise_database.dart"
+  ]
+}

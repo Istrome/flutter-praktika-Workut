@@ -1,0 +1,13 @@
+{
+  "elements": {},
+  "imports": [
+    "package:flutter/material.dart",
+    "package:flutter/foundation.dart",
+    "package:flutter_bloc/flutter_bloc.dart",
+    "package:prac2/di/di.dart",
+    "package:prac2/models/exercise.dart",
+    "package:prac2/pages/open_exercise.dart",
+    "package:prac2/pages/profile_page.dart",
+    "package:prac2/pages/home/bloc/home_bloc.dart"
+  ]
+}

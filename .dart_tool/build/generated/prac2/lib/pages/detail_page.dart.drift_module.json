@@ -1,0 +1,8 @@
+{
+  "elements": {},
+  "imports": [
+    "package:flutter/material.dart",
+    "package:prac2/models/exercise.dart",
+    "package:prac2/pages/home/home_page.dart"
+  ]
+}

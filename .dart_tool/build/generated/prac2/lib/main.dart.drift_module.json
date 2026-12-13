@@ -1,0 +1,14 @@
+{
+  "elements": {},
+  "imports": [
+    "package:flutter/material.dart",
+    "package:prac2/di/di.dart",
+    "package:prac2/routes.dart",
+    "package:prac2/pages/loading_page.dart",
+    "package:prac2/pages/login_page.dart",
+    "package:prac2/pages/register_page.dart",
+    "package:prac2/pages/home/home_page.dart",
+    "package:prac2/pages/detail_page.dart",
+    "package:prac2/pages/pushups_page.dart"
+  ]
+}

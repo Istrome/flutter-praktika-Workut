@@ -1,0 +1,9 @@
+{
+  "elements": {},
+  "imports": [
+    "package:flutter/material.dart",
+    "package:prac2/widgets/text_field.dart",
+    "package:prac2/widgets/black_button.dart",
+    "package:prac2/routes.dart"
+  ]
+}

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'di/di.dart';
 import 'routes.dart';
 import 'pages/loading_page.dart';
 import 'pages/login_page.dart';
@@ -8,6 +9,10 @@ import 'pages/detail_page.dart';
 import 'pages/pushups_page.dart';
 
 void main() {
+  // Нужно, если до runApp выполняется код, использующий платформу
+  WidgetsFlutterBinding.ensureInitialized();
+  // Регистрируем зависимости до запуска приложения
+  setupDI();
   runApp(const MyApp());
 }
 

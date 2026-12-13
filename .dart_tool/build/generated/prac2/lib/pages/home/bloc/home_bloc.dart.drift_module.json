@@ -1,0 +1,10 @@
+{
+  "elements": {},
+  "imports": [
+    "package:flutter/foundation.dart",
+    "package:flutter_bloc/flutter_bloc.dart",
+    "package:injectable/injectable.dart",
+    "package:prac2/data/exercises_repository.dart",
+    "package:prac2/models/exercise.dart"
+  ]
+}

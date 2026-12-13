@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart'
     show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../di/di.dart';
 import '../../models/exercise.dart';
 import '../open_exercise.dart';
 import '../profile_page.dart';
@@ -30,7 +31,8 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     // BlocProvider создаёт HomeBloc и сразу отправляет ему событие загрузки
     return BlocProvider(
-      create: (context) => HomeBloc()..add(const LoadExercisesEvent()),
+      // Блок берём из DI-контейнера, а не создаём вручную
+      create: (context) => getIt<HomeBloc>()..add(const LoadExercisesEvent()),
       child: Scaffold(
         // IndexedStack хранит обе вкладки и показывает выбранную
         body: IndexedStack(
